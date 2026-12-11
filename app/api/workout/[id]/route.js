@@ -1,13 +1,22 @@
 import { connectToDB } from "@/utils/database";
 import Workout from "@/models/workout";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 export const GET = async (request, { params }) => {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return new Response("Unauthorized", { status: 401 });
+    }
     await connectToDB();
 
-    const workout = await Workout.findById(params.id).populate("creator");
+    const workout = await Workout.findById((await params).id).populate("creator");
 
     if (!workout) return new Response("workout not found", { status: 404 });
+    if (workout.creator._id.toString() !== session.user.id) {
+      return new Response("Forbidden", { status: 403 });
+    }
 
     return new Response(JSON.stringify(workout), { status: 200 });
   } catch (error) {
@@ -35,14 +44,25 @@ export const PATCH = async (request, { params }) => {
   } = await request.json();
 
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return new Response("Unauthorized", { status: 401 });
+    }
+
     await connectToDB();
 
     // find the existing workout by id
-    const { id } = params;
-    const existingWorkout = await Workout.findById(id);
+    const { id } = await params;
+    const existingWorkout = await Workout.findById(id).where(
+      "creator",
+      session.user.id
+    );
 
     if (!existingWorkout) {
       return new Response("Workout not found", { status: 404 });
+    }
+    if (existingWorkout.creator.toString() !== session.user.id) {
+      return new Response("Forbidden", { status: 403 });
     }
 
     // update the workout with new data (only if provided)
@@ -73,11 +93,23 @@ export const PATCH = async (request, { params }) => {
 
 export const DELETE = async (request, { params }) => {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return new Response("Unauthorized", { status: 401 });
+    }
+
     await connectToDB();
 
     // find the workout by id and remove it
-    const { id } = params;
-    await Workout.findByIdAndRemove(id);
+    const { id } = await params;
+    const existingWorkout = await Workout.findByIdAndRemove(id).where(
+      "creator",
+      session.user.id
+    );
+
+    if (!existingWorkout) {
+      return new Response("Workout not found", { status: 404 });
+    }
 
     return new Response("Workout deleted", { status: 200 });
   } catch (error) {

@@ -1,9 +1,10 @@
 import { connectToDB } from "@/utils/database";
 import Workout from "@/models/workout";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 export const POST = async (req) => {
   const {
-    userId,
     date,
     status = "completed",
     scheduledTime,
@@ -22,11 +23,16 @@ export const POST = async (req) => {
   } = await req.json();
 
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return new Response("Unauthorized", { status: 401 });
+    }
+
     await connectToDB();
 
     // Create a new workout document
     const newWorkout = new Workout({
-      creator: userId,
+      creator: session.user.id,
       date,
       status,
       scheduledTime,

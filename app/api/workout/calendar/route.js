@@ -1,17 +1,23 @@
 import { connectToDB } from "@/utils/database";
 import Workout from "@/models/workout";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 export const GET = async (request) => {
   const { searchParams } = new URL(request.url);
-  const userId = searchParams.get("userId");
   const startDate = searchParams.get("startDate");
   const endDate = searchParams.get("endDate");
 
-  if (!userId || !startDate || !endDate) {
+  if (!startDate || !endDate) {
     return new Response("Missing required parameters", { status: 400 });
   }
 
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return new Response("Unauthorized", { status: 401 });
+    }
+    const userId = session.user.id;
     await connectToDB();
 
     const workouts = await Workout.find({
@@ -21,7 +27,7 @@ export const GET = async (request) => {
         $lte: new Date(endDate),
       },
     })
-      .populate("creator")
+      .populate("creator", "id username image")
       .sort({ date: 1 });
 
     return new Response(JSON.stringify(workouts), { status: 200 });
