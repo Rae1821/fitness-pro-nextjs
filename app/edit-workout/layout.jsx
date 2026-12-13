@@ -9,7 +9,9 @@ const montserrat = Montserrat({
 const RootLayout = ({ children }) => {
   return (
     <div>
-      <main className={montserrat.className}>
+      <main
+        className={`relative min-h-dvh bg-slate-950 text-slate-200 ${montserrat.className}`}
+      >
         <Navbar />
         {children}
       </main>

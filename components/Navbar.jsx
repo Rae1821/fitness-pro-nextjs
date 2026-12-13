@@ -50,16 +50,10 @@ const Navbar = () => {
                 href='/create-workout'
                 className='text-lg hover:text-teal-400'
               >
-                Record Workout
+                Log Workout
               </Link>
               <Link href='/calendar' className='text-lg hover:text-teal-400'>
                 Calendar
-              </Link>
-              <Link
-                href='/plan-workout'
-                className='text-lg hover:text-teal-400'
-              >
-                Plan Workout
               </Link>
             </nav>
           </SheetContent>
@@ -85,19 +79,13 @@ const Navbar = () => {
             href='/create-workout'
             className='text-sm tracking-tight hover:text-teal-400 '
           >
-            Record Workout
+            Log Workout
           </Link>
           <Link
             href='/calendar'
             className='text-sm tracking-tight hover:text-teal-400'
           >
             Calendar
-          </Link>
-          <Link
-            href='/plan-workout'
-            className='text-sm tracking-tight hover:text-teal-400 '
-          >
-            Plan Workout
           </Link>
         </div>
       </div>

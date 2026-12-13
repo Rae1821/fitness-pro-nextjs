@@ -79,7 +79,7 @@ const Welcome = () => {
               <Link href='/dashboard'>My Dashboard</Link>
             </Button>
             <Button asChild size='sm' className=''>
-              <Link href='/create-workout'>Record Workout</Link>
+              <Link href='/create-workout'>Log Workout</Link>
             </Button>
           </div>
         </>

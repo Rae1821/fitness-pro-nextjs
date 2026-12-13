@@ -1,5 +1,14 @@
 import { Schema, model, models } from "mongoose";
 
+// One set of an exercise: e.g. 135 lb x 8 reps
+const SetSchema = new Schema(
+  {
+    weight: { type: Number, default: 0 },
+    reps: { type: Number, default: 0 },
+  },
+  { _id: false }
+);
+
 const ExerciseSchema = new Schema({
   exercise: {
     type: String,
@@ -25,6 +34,9 @@ const ExerciseSchema = new Schema({
     type: Number,
     required: [false, "Rep is not required"],
   },
+  // New format: any number of sets, each with its own weight and reps.
+  // Older workouts only have sets/weight/rep1-3; see utils/sets.js.
+  setList: [SetSchema],
 });
 
 const WorkoutSchema = new Schema({

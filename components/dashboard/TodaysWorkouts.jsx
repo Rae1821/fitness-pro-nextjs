@@ -28,7 +28,7 @@ const TodaysWorkouts = () => {
         );
 
         const response = await fetch(
-          `/api/workout/calendar?userId=${session.user.id}&startDate=${startOfDay.toISOString()}&endDate=${endOfDay.toISOString()}`
+          `/api/workout/calendar?startDate=${startOfDay.toISOString()}&endDate=${endOfDay.toISOString()}`
         );
         const data = await response.json();
 
@@ -69,7 +69,7 @@ const TodaysWorkouts = () => {
     <div>
       <div className='mx-auto my-6 max-w-[800px] rounded-2xl border border-white/10 bg-slate-900/40 p-4 backdrop-blur'>
         <h3 className='mb-3 font-semibold text-slate-200'>
-          🏋️ Today&apos;s Planned Workouts ({todaysWorkouts.length})
+          🏋️ Planned for today ({todaysWorkouts.length})
         </h3>
         <div className='space-y-3'>
           {todaysWorkouts.map((workout) => (
@@ -92,7 +92,7 @@ const TodaysWorkouts = () => {
                   className='bg-cyan-500 text-slate-950 hover:bg-cyan-600'
                   size='sm'
                 >
-                  Complete
+                  ✓ Done
                 </Button>
                 <Button
                   asChild

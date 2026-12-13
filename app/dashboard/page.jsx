@@ -1,62 +1,40 @@
+import Link from "next/link";
+import { Plus, CalendarDays } from "lucide-react";
 import CompletedWorkouts from "@/components/dashboard/CompletedWorkouts";
 import TodaysWorkouts from "@/components/dashboard/TodaysWorkouts";
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import Greeting from "@/components/dashboard/Greeting";
 
 const MyDashboard = () => {
   return (
-    <div className='mx-auto px-4 pb-16 pt-10 lg:max-w-[1300px]'>
-      <TooltipProvider>
-        <div className='absolute right-6 top-24 flex gap-2'>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                asChild
-                size='icon'
-                className='mb-4 size-10 rounded-full border border-emerald-100 bg-white/80 text-slate-700 shadow-sm backdrop-blur hover:bg-white'
-              >
-                <Link href='/calendar'>📅</Link>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>View Calendar</p>
-            </TooltipContent>
-          </Tooltip>
+    <div className='mx-auto max-w-[1000px] px-4 pb-16 pt-6'>
+      <div className='mx-auto max-w-xl'>
+        <Greeting />
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                asChild
-                size='icon'
-                className='mb-4 size-10 rounded-full border border-emerald-100 bg-white/80 text-slate-700 shadow-sm backdrop-blur hover:bg-white'
-              >
-                <Link href='/create-workout'>
-                  <Image
-                    src='./assets/icons/plus.svg'
-                    width={24}
-                    height={24}
-                    alt='Add Workout'
-                  />
-                </Link>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Add Workout</p>
-            </TooltipContent>
-          </Tooltip>
+        <Link
+          href='/create-workout'
+          className='mt-4 flex h-16 w-full items-center justify-center gap-2 rounded-2xl bg-cyan-500 text-lg font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-colors hover:bg-cyan-400'
+        >
+          <Plus className='size-6' /> Log a workout
+        </Link>
+
+        <div className='mt-3 grid grid-cols-2 gap-3'>
+          <Link
+            href='/create-workout?status=planned'
+            className='flex h-12 items-center justify-center rounded-xl border border-slate-700 text-sm font-semibold text-slate-200 hover:bg-slate-900'
+          >
+            📅 Plan one
+          </Link>
+          <Link
+            href='/calendar'
+            className='flex h-12 items-center justify-center gap-1.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-200 hover:bg-slate-900'
+          >
+            <CalendarDays className='size-4' /> Calendar
+          </Link>
         </div>
-      </TooltipProvider>
-      <div className='mt-20 w-full'>
-        <TodaysWorkouts />
-        <CompletedWorkouts />
       </div>
+
+      <TodaysWorkouts />
+      <CompletedWorkouts />
     </div>
   );
 };

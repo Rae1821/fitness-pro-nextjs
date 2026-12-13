@@ -6,6 +6,7 @@ import ClassCard from "../class/ClassCard";
 import HighIntensityCard from "../hiit/HighIntensityCard";
 import WorkoutCard from "../strength/WorkoutCard";
 import Stats from "./Stats";
+import WeekSummary from "./WeekSummary";
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -73,11 +74,12 @@ const CompletedWorkouts = () => {
 
   return (
     <div className='container mx-auto flex max-w-[1000px] flex-col items-center justify-center'>
-      <div className='mx-auto'>
+      <WeekSummary workouts={totalPosts} />
+      <div className='mx-auto w-full'>
         <div className='mx-auto mb-10'>
           <Stats data={totalPosts} />
         </div>
-        <h2 className='mb-8 text-center text-3xl'>Recent Workouts</h2>
+        <h2 className='mb-6 text-center text-2xl font-bold'>Recent workouts</h2>
 
         {/* <div className='mx-auto mb-16 flex items-center justify-center'></div> */}
 

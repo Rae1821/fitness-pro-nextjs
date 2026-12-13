@@ -7,14 +7,11 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { ChevronDown } from "lucide-react";
+import { formatSets, getSets } from "@/utils/sets";
 
 const WorkoutCard = ({ post, handleEdit, handleDelete }) => {
   const formattedDate = new Date(post.date).toLocaleDateString();
 
-  //     const totalLoad = post.exerciseObj.reduce((acc, exer) => {
-  //          const totalWeight = (exer.weight1 + exer.weight2 + exer.weight3) * exer.reps
-  //          return acc + totalWeight
-  // })
 
   return (
     <div>
@@ -59,57 +56,21 @@ const WorkoutCard = ({ post, handleEdit, handleDelete }) => {
 
           <CollapsibleContent>
             <CardContent className='rounded-b-md md:px-4'>
-              <table className='w-full table-auto border-collapse text-xs text-teal-500 md:text-sm lg:text-base'>
-                <thead>
-                  <tr className='border-b border-teal-700 text-center'>
-                    <th className='w-1/3 max-w-0 text-left text-[11px] uppercase tracking-wide text-slate-200'>
-                      Exercise
-                    </th>
-                    <th className='text-center text-[11px] uppercase tracking-wide text-slate-200'>
-                      Sets
-                    </th>
-                    <th className='text-center text-[11px] uppercase tracking-wide text-slate-200'>
-                      Lbs
-                    </th>
-                    <th className='text-center text-[11px] uppercase tracking-wide text-slate-200'>
-                      R 1
-                    </th>
-                    <th className='text-center text-[11px] uppercase tracking-wide text-slate-200'>
-                      R 2
-                    </th>
-                    <th className='text-center text-[11px] uppercase tracking-wide text-slate-200'>
-                      R 3
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {post.exerciseObj.map((exer, index) => (
-                    <tr
-                      key={index}
-                      className='border-b border-teal-700 text-center text-xs text-teal-400 md:text-base lg:text-lg'
-                    >
-                      <th className='w-1/3 max-w-0 overflow-hidden break-words py-1 text-left text-xs font-normal md:text-base lg:text-lg'>
-                        {exer.exercise}
-                      </th>
-                      <td className='py-1 text-center text-sm md:text-base lg:text-lg'>
-                        {exer.sets}
-                      </td>
-                      <td className='py-1 text-center text-sm md:text-base lg:text-lg'>
-                        {exer.weight}
-                      </td>
-                      <td className='py-1 text-center text-sm md:text-base lg:text-lg'>
-                        {exer.rep1}
-                      </td>
-                      <td className='py-1 text-center text-sm md:text-base lg:text-lg'>
-                        {exer.rep2}
-                      </td>
-                      <td className='py-1 text-center text-sm md:text-base lg:text-lg'>
-                        {exer.rep3}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <ul className='space-y-2'>
+                {(post.exerciseObj || []).map((exer, index) => (
+                  <li
+                    key={index}
+                    className='flex flex-col border-b border-teal-800 pb-2 text-left last:border-0'
+                  >
+                    <span className='text-sm font-semibold text-slate-200 md:text-base'>
+                      {exer.exercise}
+                    </span>
+                    <span className='text-sm text-teal-400'>
+                      {formatSets(getSets(exer)) || "—"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
               <div className='mt-5 flex cursor-pointer items-center justify-center gap-4 pt-3 text-sm md:justify-end'>
                 <Button size='sm' onClick={handleEdit}>

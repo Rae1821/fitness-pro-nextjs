@@ -8,8 +8,10 @@ const montserrat = Montserrat({
 
 const RootLayout = ({ children }) => {
   return (
-    <div data-theme='night'>
-      <main className={montserrat.className}>
+    <div>
+      <main
+        className={`relative min-h-dvh bg-slate-950 text-slate-200 ${montserrat.className}`}
+      >
         <Navbar />
         {children}
       </main>

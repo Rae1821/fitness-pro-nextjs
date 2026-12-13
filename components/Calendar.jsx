@@ -67,7 +67,7 @@ const Calendar = () => {
 
       try {
         const response = await fetch(
-          `/api/workout/calendar?userId=${session.user.id}&startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`
+          `/api/workout/calendar?startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`
         );
         const data = await response.json();
         setWorkouts(data);
