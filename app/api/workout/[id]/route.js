@@ -102,10 +102,11 @@ export const DELETE = async (request, { params }) => {
 
     // find the workout by id and remove it
     const { id } = await params;
-    const existingWorkout = await Workout.findByIdAndRemove(id).where(
-      "creator",
-      session.user.id
-    );
+    // Only deletes it if it belongs to the signed-in user
+    const existingWorkout = await Workout.findOneAndDelete({
+      _id: id,
+      creator: session.user.id,
+    });
 
     if (!existingWorkout) {
       return new Response("Workout not found", { status: 404 });
