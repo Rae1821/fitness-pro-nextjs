@@ -5,8 +5,9 @@
 /*
   Fitness Pro design tokens.
   Colors are HSL triplets so Tailwind can add opacity (bg-primary/10).
-  The accent is the logo's orange (#FF5722): a deeper shade in light mode so
-  white text on it passes contrast, a brighter one in dark mode with dark text.
+  The accent color is picked by the user (emerald by default, see the accent
+  blocks below). Each has a deeper shade for light mode, so white text on it
+  passes contrast, and a brighter one for dark mode, paired with dark text.
 */
 @layer base {
   :root {
@@ -19,10 +20,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 25% 8%;
 
-    --primary: 14 88% 44%;
+    --primary: 163 94% 24%;
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 14 100% 95%;
-    --primary-soft-foreground: 14 85% 34%;
+    --primary-soft: 149 80% 90%;
+    --primary-soft-foreground: 164 88% 20%;
 
     --secondary: 240 14% 94%;
     --secondary-foreground: 240 25% 12%;
@@ -40,7 +41,7 @@
 
     --border: 240 12% 88%;
     --input: 240 12% 82%;
-    --ring: 14 88% 44%;
+    --ring: 163 94% 24%;
   }
 
   .dark {
@@ -51,10 +52,10 @@
     --popover: 240 15% 11%;
     --popover-foreground: 240 10% 96%;
 
-    --primary: 14 100% 60%;
+    --primary: 158 64% 52%;
     --primary-foreground: 240 30% 6%;
-    --primary-soft: 14 60% 16%;
-    --primary-soft-foreground: 14 100% 72%;
+    --primary-soft: 160 50% 14%;
+    --primary-soft-foreground: 156 72% 67%;
 
     --secondary: 240 12% 15%;
     --secondary-foreground: 240 10% 96%;
@@ -72,7 +73,7 @@
 
     --border: 240 10% 18%;
     --input: 240 10% 24%;
-    --ring: 14 100% 60%;
+    --ring: 158 64% 52%;
   }
 
   * {
@@ -98,6 +99,63 @@
   input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+  }
+}
+
+/* Accent colors the user can pick, set as data-accent on <html>.
+   Emerald is the default and lives in :root / .dark above. */
+@layer base {
+  html[data-accent="blue"] {
+    --primary: 221 83% 48%;
+    --primary-soft: 220 100% 95%;
+    --primary-soft-foreground: 221 80% 38%;
+    --ring: 221 83% 48%;
+  }
+  html[data-accent="blue"].dark,
+  html[data-accent="blue"] .dark {
+    --primary: 217 100% 66%;
+    --primary-soft: 220 50% 17%;
+    --primary-soft-foreground: 217 100% 78%;
+    --ring: 217 100% 66%;
+  }
+  html[data-accent="violet"] {
+    --primary: 262 70% 52%;
+    --primary-soft: 262 100% 96%;
+    --primary-soft-foreground: 262 60% 42%;
+    --ring: 262 70% 52%;
+  }
+  html[data-accent="violet"].dark,
+  html[data-accent="violet"] .dark {
+    --primary: 262 100% 75%;
+    --primary-soft: 262 40% 18%;
+    --primary-soft-foreground: 262 100% 84%;
+    --ring: 262 100% 75%;
+  }
+  html[data-accent="pink"] {
+    --primary: 330 80% 45%;
+    --primary-soft: 330 100% 95%;
+    --primary-soft-foreground: 330 75% 38%;
+    --ring: 330 80% 45%;
+  }
+  html[data-accent="pink"].dark,
+  html[data-accent="pink"] .dark {
+    --primary: 330 100% 70%;
+    --primary-soft: 330 45% 17%;
+    --primary-soft-foreground: 330 100% 80%;
+    --ring: 330 100% 70%;
+  }
+  html[data-accent="orange"] {
+    --primary: 14 88% 44%;
+    --primary-soft: 14 100% 95%;
+    --primary-soft-foreground: 14 85% 34%;
+    --ring: 14 88% 44%;
+  }
+  html[data-accent="orange"].dark,
+  html[data-accent="orange"] .dark {
+    --primary: 14 100% 60%;
+    --primary-soft: 14 60% 16%;
+    --primary-soft-foreground: 14 100% 72%;
+    --ring: 14 100% 60%;
   }
 }
 

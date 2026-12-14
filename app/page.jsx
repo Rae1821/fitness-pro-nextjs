@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Logo from "@/components/Logo";
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -15,7 +16,7 @@ const Home = async () => {
   if (session?.user) redirect("/dashboard");
 
   return (
-    <main className='relative flex min-h-dvh flex-col justify-end overflow-hidden bg-[#0d0d12] text-white'>
+    <main className='dark relative flex min-h-dvh flex-col justify-end overflow-hidden bg-[#0d0d12] text-white'>
       <Image
         src='/assets/images/bg-4.jpg'
         alt=''
@@ -30,24 +31,18 @@ const Home = async () => {
       />
 
       <div className='pb-safe relative mx-auto w-full max-w-md px-6 pt-24'>
-        <Image
-          src='/assets/images/logo.svg'
-          alt=''
-          width={56}
-          height={56}
-          priority
-        />
+        <Logo className='size-14' />
         <h1 className='mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight'>
           Your workouts,
           <br />
-          <span className='text-[#FF7A50]'>logged in seconds.</span>
+          <span className='text-primary'>logged in seconds.</span>
         </h1>
         <ul className='mt-8 space-y-4'>
           {POINTS.map(([title, body]) => (
             <li key={title} className='flex gap-3'>
               <span
                 aria-hidden
-                className='mt-2 size-2 shrink-0 rounded-full bg-[#FF7A50]'
+                className='mt-2 size-2 shrink-0 rounded-full bg-primary'
               />
               <span>
                 <span className='block font-semibold'>{title}</span>
