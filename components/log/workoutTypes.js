@@ -1,10 +1,12 @@
+import { Dumbbell, HeartPulse, Smartphone, Users, Zap } from "lucide-react";
+
 // The workout types and the extra fields each one asks for.
 // `tag` is what's stored in the database (always lowercase).
 export const WORKOUT_TYPES = [
   {
     tag: "strength",
     label: "Strength",
-    emoji: "🏋️",
+    icon: Dumbbell,
     exercises: true,
     fields: [
       { name: "workoutName", label: "Focus", placeholder: "Legs", wide: true },
@@ -13,7 +15,7 @@ export const WORKOUT_TYPES = [
   {
     tag: "cardio",
     label: "Cardio",
-    emoji: "🏃",
+    icon: HeartPulse,
     fields: [
       {
         name: "workoutName",
@@ -21,17 +23,37 @@ export const WORKOUT_TYPES = [
         placeholder: "Treadmill run",
         wide: true,
       },
-      { name: "distance", label: "Distance (mi)", placeholder: "2", numeric: true },
+      {
+        name: "distance",
+        label: "Distance (mi)",
+        placeholder: "2",
+        numeric: true,
+      },
       { name: "incline", label: "Incline", placeholder: "1", numeric: true },
-      { name: "speedLow", label: "Speed low", placeholder: "3.0", numeric: true },
-      { name: "speedHigh", label: "Speed high", placeholder: "6.0", numeric: true },
-      { name: "intervals", label: "Intervals", placeholder: "0", numeric: true },
+      {
+        name: "speedLow",
+        label: "Speed low",
+        placeholder: "3.0",
+        numeric: true,
+      },
+      {
+        name: "speedHigh",
+        label: "Speed high",
+        placeholder: "6.0",
+        numeric: true,
+      },
+      {
+        name: "intervals",
+        label: "Intervals",
+        placeholder: "0",
+        numeric: true,
+      },
     ],
   },
   {
     tag: "class",
     label: "Class",
-    emoji: "🧘",
+    icon: Users,
     fields: [
       {
         name: "workoutName",
@@ -47,7 +69,7 @@ export const WORKOUT_TYPES = [
   {
     tag: "hiit",
     label: "HIIT",
-    emoji: "🔥",
+    icon: Zap,
     exercises: true,
     fields: [
       { name: "workoutName", label: "Name", placeholder: "Tabata", wide: true },
@@ -56,7 +78,7 @@ export const WORKOUT_TYPES = [
   {
     tag: "app",
     label: "App",
-    emoji: "📱",
+    icon: Smartphone,
     fields: [
       { name: "workoutName", label: "App", placeholder: "FitOn", wide: true },
       { name: "workoutFocus", label: "Focus", placeholder: "Abs" },

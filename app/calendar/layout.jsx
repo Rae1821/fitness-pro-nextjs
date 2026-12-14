@@ -1,14 +1,5 @@
-import Navbar from "@/components/Navbar";
+import AppShell from "@/components/nav/AppShell";
 
-const RootLayout = ({ children }) => {
-  return (
-    <div>
-      <main>
-        <Navbar />
-        {children}
-      </main>
-    </div>
-  );
-};
+const Layout = ({ children }) => <AppShell>{children}</AppShell>;
 
-export default RootLayout;
+export default Layout;

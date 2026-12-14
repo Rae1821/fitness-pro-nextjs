@@ -1,11 +1,7 @@
 import Calendar from "@/components/Calendar";
 
+export const metadata = { title: "Calendar · Fitness Pro" };
+
 export default function CalendarPage() {
-  return (
-    <div className='flex min-h-screen flex-col items-center justify-center'>
-      <div className='mt-10'>
-        <Calendar />
-      </div>
-    </div>
-  );
+  return <Calendar />;
 }

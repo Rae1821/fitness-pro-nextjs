@@ -18,7 +18,7 @@ export const GET = async (request, { params }) => {
       creator: id,
     }).populate("creator");
 
-    return new Response(JSON.stringify(workouts, { status: 200 }));
+    return new Response(JSON.stringify(workouts), { status: 200 });
   } catch (error) {
     return new Response("Failed to fetch all workouts", { status: 500 });
   }
