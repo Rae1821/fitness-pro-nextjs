@@ -47,13 +47,16 @@ export const POST = async (req) => {
       incline,
       duration,
       distance,
-      exerciseObj: exerciseObj.map((exercise) => ({
+      exerciseObj: (exerciseObj || []).map((exercise) => ({
         exercise: exercise.exercise,
         sets: exercise.sets,
         weight: exercise.weight,
         rep1: exercise.rep1,
         rep2: exercise.rep2,
         rep3: exercise.rep3,
+        // Every set with its own weight; without this, sets past the
+        // third and per-set weights were lost on save
+        setList: exercise.setList || [],
       })),
     });
 

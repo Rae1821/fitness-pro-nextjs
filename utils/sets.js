@@ -25,6 +25,7 @@ export const formatSets = (sets) =>
 
 // Convert the form's exercises into what the API stores. Old fields are
 // filled in too so older screens (and stats) keep working.
+// Set state may carry UI-only fields (like `done`), which are dropped here.
 export const toExerciseObj = (exercises) =>
   exercises
     .filter((ex) => ex.exercise.trim() !== "")
@@ -58,6 +59,25 @@ export const fromExerciseObj = (exerciseObj = []) =>
       })),
     };
   });
+
+// Heaviest weight ever lifted for each exercise (sets with at least one rep).
+// Returns a Map of lowercased name -> weight. Used to spot personal records.
+export const bestWeightByExercise = (workouts) => {
+  const map = new Map();
+  for (const w of workouts) {
+    if (w.status === "planned") continue;
+    for (const exer of w.exerciseObj || []) {
+      const key = (exer.exercise || "").trim().toLowerCase();
+      if (!key) continue;
+      for (const s of getSets(exer)) {
+        if (s.reps > 0 && s.weight > (map.get(key) || 0)) {
+          map.set(key, s.weight);
+        }
+      }
+    }
+  }
+  return map;
+};
 
 // Most recent sets for each exercise name, from a list of workouts.
 // Returns a Map of lowercased name -> { name, sets, date }.

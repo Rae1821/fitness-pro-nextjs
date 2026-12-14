@@ -1,35 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 
 // All of the signed-in user's workouts (planned and completed).
 export const useWorkoutHistory = () => {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const userId = session?.user?.id;
   const [workouts, setWorkouts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(async () => {
     if (!userId) return;
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const res = await fetch(`/api/users/${userId}/posts`);
-        if (!res.ok) throw new Error(await res.text());
-        const data = await res.json();
-        if (!cancelled) setWorkouts(Array.isArray(data) ? data : []);
-      } catch (e) {
-        console.error("Couldn't load workouts", e);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    load();
-    return () => {
-      cancelled = true;
-    };
+    try {
+      const res = await fetch(`/api/users/${userId}/posts`);
+      if (!res.ok) throw new Error(await res.text());
+      const data = await res.json();
+      setWorkouts(Array.isArray(data) ? data : []);
+      setError(false);
+    } catch (e) {
+      console.error("Couldn't load workouts", e);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
   }, [userId]);
 
-  return { workouts, setWorkouts, loading };
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  // Signed out: nothing to wait for
+  useEffect(() => {
+    if (status === "unauthenticated") setLoading(false);
+  }, [status]);
+
+  return { workouts, setWorkouts, loading, error, reload: load };
 };

@@ -1,22 +1,6 @@
-import Navbar from "@/components/Navbar";
-import { Montserrat } from "next/font/google";
+import AppShell from "@/components/nav/AppShell";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-});
+// Logging is a one-task screen, so the tab bar steps aside for the save bar
+const Layout = ({ children }) => <AppShell focused>{children}</AppShell>;
 
-const RootLayout = ({ children }) => {
-  return (
-    <div>
-      <main
-        className={`relative min-h-dvh bg-slate-950 text-slate-200 ${montserrat.className}`}
-      >
-        <Navbar />
-        {children}
-      </main>
-    </div>
-  );
-};
-
-export default RootLayout;
+export default Layout;
