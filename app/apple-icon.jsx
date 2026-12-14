@@ -10,7 +10,9 @@ export default function AppleIcon() {
   const logo = readFileSync(
     join(process.cwd(), "public/assets/images/logo.svg"),
   );
-  const src = `data:image/svg+xml;base64,${logo.toString("base64")}`;
+  // Drawn in the default emerald to match the app
+  const tinted = logo.toString().replaceAll("#FF5722", "#34D399");
+  const src = `data:image/svg+xml;base64,${Buffer.from(tinted).toString("base64")}`;
   return new ImageResponse(
     (
       <div
